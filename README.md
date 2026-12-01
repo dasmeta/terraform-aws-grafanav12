@@ -7,7 +7,18 @@ This module is created(based on base module [`dasmeta/grafana/onpremise`](https:
 This wrapper selects the Grafana community Helm chart `14.3.1`, which packages
 Grafana `13.3.0`. The chart repository and version are configurable through
 `grafana.chart_repository` and `grafana.chart_version`. This wrapper pins the
-released `dasmeta/grafana/onpremise` v2.0.3 module.
+released `dasmeta/grafana/onpremise` v2.0.7 module.
+
+With VictoriaMetrics enabled, v2.0.7 merges available replicated storage histories
+with query replication factor 2, rejects classified partial responses, and adds
+a storage disruption budget and preferred host spreading. Explicit caller
+overrides still win. Remove a query replication-factor-1 override only after
+accepting the existing-history completeness tradeoff: writes during an outage
+may have one copy and are not automatically backfilled. VMSelect arguments and
+storage affinity can roll pods; the disruption budget does not control
+StatefulSet rollouts or forced Spot loss. Preserve PVCs and validate a generated
+plan before rollout. This update also inherits the base module's application
+dashboard replica-query deduplication fixes since v2.0.3.
 
 Back up Grafana's database and test sign-in, data sources, dashboards, and
 alerting in a nonproduction environment before applying the new wrapper
@@ -339,7 +350,7 @@ module "this" {
 | <a name="module_loki_bucket"></a> [loki\_bucket](#module\_loki\_bucket) | dasmeta/s3/aws | 1.3.2 |
 | <a name="module_s3_eks_role"></a> [s3\_eks\_role](#module\_s3\_eks\_role) | dasmeta/iam/aws//modules/role | 1.3.0 |
 | <a name="module_tempo_bucket"></a> [tempo\_bucket](#module\_tempo\_bucket) | dasmeta/s3/aws | 1.3.2 |
-| <a name="module_this"></a> [this](#module\_this) | dasmeta/grafana/onpremise | 2.0.3 |
+| <a name="module_this"></a> [this](#module\_this) | dasmeta/grafana/onpremise | 2.0.7 |
 
 ## Resources
 
