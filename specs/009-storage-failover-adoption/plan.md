@@ -8,10 +8,10 @@ Required Spec Kit specify -> plan -> tasks -> implement is executed in both affe
 CloudBrowser tools are unavailable; repository/release facts are evidence, no CB facts assumed. Repositories are isolated from unrelated user changes.
 
 ## Project structure and proposed changes
-Wrapper main.tf: upgrade only module.this from2.0.3 to2.0.7; update existing README dependency reference and link rollout limitations. Consumer only1-environments/prod/grafana.yaml: dependency and query overrides. Do not directly edit generated _terraform. Preserve two500Gi gp2 storage PVCs and90d retention.
+Wrapper main.tf: upgrade only module.this from2.0.3 to2.0.7; update existing README dependency reference and link rollout limitations. Consumer only its production Grafana YAML: remove the RF1 override without altering other settings. Do not directly edit generated _terraform. Preserve two500Gi gp2 storage PVCs and90d retention.
 
 ## Dependency/release strategy
-No new AWS wrapper release exists yet. Prepare wrapper PR first. Consumer draft may resolve an immutable published wrapper commit for review validation; BEFORE consumer merge/deployment replace that temporary source with the actually published registry version after wrapper merge/release. Never invent a future version. No production mutation authorized.
+No new AWS wrapper release exists yet. Publish this wrapper PR first. The consumer draft retains its current actual registry wrapper2.0.3 and removes only RF1 (the old base already defaults RF2), preserving explicit skipSlow=false and denyPartial=true needed by that version. The DSL rejected a versionless Git pin; that approach was removed and final YAML validation passes. After this wrapper merges/releases, the consumer must adopt the actual new registry version, remove redundant query overrides and validate inherited storage affinity before promotion. No future release is invented and no merge/release/apply is performed here.
 
 Compatibility review: no upstream input type/default or provider-constraint changes in2.0.3..2.0.7. Application dashboards inside module.this inherit the DS-12693 HPA replica-query deduplication corrections; disclose this separately from VM availability. The independent Karpenter dashboard retains2.0.3.
 
