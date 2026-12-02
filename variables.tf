@@ -679,3 +679,20 @@ variable "eks_monitoring" {
     error_message = "eks_monitoring.karpenter.dashboard: folder_uid points to an existing folder, so it can not be combined with create_folder = true."
   }
 }
+
+variable "kube_state_metrics" {
+  type = object({
+    replicas              = optional(number) # Full replicas; omitted keeps the chart default.
+    resources             = optional(any)    # Per-replica Kubernetes resource requests and limits.
+    affinity              = optional(any)    # Kubernetes affinity, including host separation.
+    pod_disruption_budget = optional(any)    # Chart disruption-budget configuration.
+  })
+  default     = {}
+  nullable    = false
+  description = "Optional HA settings for the existing independent kube-state-metrics release; omitted fields preserve defaults."
+
+  validation {
+    condition     = var.kube_state_metrics.replicas == null ? true : (var.kube_state_metrics.replicas >= 1 && floor(var.kube_state_metrics.replicas) == var.kube_state_metrics.replicas)
+    error_message = "replicas must be a positive whole number when provided."
+  }
+}

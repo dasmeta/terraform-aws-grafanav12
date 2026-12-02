@@ -42,6 +42,10 @@ module "this" {
     additional_scrape_configs = concat(try(concat(var.prometheus.additional_scrape_configs, []), []), local.prometheus_karpenter_scrape_configs)
   })
 
+  kube_state_metrics = {
+    extra_configs = local.kube_state_metrics_chart_overrides
+  }
+
   metrics_collector = var.metrics_collector
 
   victoria_metrics = provider::deepmerge::mergo(var.victoria_metrics, {
