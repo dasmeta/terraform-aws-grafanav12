@@ -4,6 +4,19 @@ on:
   push:
     branches: [main, master]
 jobs:
+  alert-preservation:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: hashicorp/setup-terraform@v4.0.1
+        with:
+          terraform_version: 1.9.8
+          terraform_wrapper: false
+      - name: Verify custom alert input preservation
+        run: python3 tests/check-alert-inputs.py
+
   terraform-test:
     runs-on: ubuntu-latest
     permissions: {}
