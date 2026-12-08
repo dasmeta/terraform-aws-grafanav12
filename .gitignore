@@ -35,3 +35,8 @@ terraform.rc
 
 .terraform.lock.hcl
 /node_modules
+
+# Local verification artifacts
+__pycache__/
+*.pyc
+tests/**/.terraform.lock.hcl
