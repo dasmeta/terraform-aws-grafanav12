@@ -1,1 +1,3 @@
-{"feature_directory": "specs/009-notification-timing-forwarding"}
+{
+  "feature_directory": "specs/003-metrics-collector-selection"
+}
