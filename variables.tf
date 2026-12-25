@@ -106,6 +106,25 @@ variable "alerts" {
       severity = optional(string, "warning")
       env      = optional(string, "")
     }), {})
+    disk_capacity = optional(object({
+      enabled              = optional(bool, true)           # Whether to create the global PVC disk-capacity alert
+      folder_name          = optional(string, null)         # The folder name for this alert, if not set it defaults to var.alerts.folder_name
+      group                = optional(string, "storage")    # Grafana alert group name for the disk-capacity rule
+      datasource           = optional(string, null)         # Datasource UID, defaulting to the active metrics datasource
+      datasource_type      = optional(string, "prometheus") # Grafana datasource plugin type
+      namespace            = optional(string, ".*")         # Namespace regex for matching PVC metrics
+      pvc                  = optional(string, ".*")         # PersistentVolumeClaim regex
+      threshold            = optional(number, 90)           # Disk usage percent threshold
+      pending_period       = optional(string, "5m")         # How long the threshold must be exceeded before firing
+      no_data_state        = optional(string, "NoData")     # Alert state when the query returns no data
+      exec_err_state       = optional(string, "Error")      # Alert state when query evaluation fails
+      interval_ms          = optional(number, 1000)         # Query interval in milliseconds
+      function             = optional(string, "last")       # Grafana reduce function for query results
+      settings_mode        = optional(string, "replaceNN")  # How the reducer handles non-numeric samples
+      settings_replaceWith = optional(number, 0)            # Replacement value for non-numeric samples
+      labels               = optional(map(any), {})         # Additional rule labels
+      annotations          = optional(map(string), {})      # Additional rule annotations
+    }), {})
     rules = optional(
       list(object({                                 # Describes custom alert rules
         name           = string                     # The name of the alert rule

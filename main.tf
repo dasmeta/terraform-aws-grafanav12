@@ -1,6 +1,6 @@
 module "this" {
   source  = "dasmeta/grafana/onpremise"
-  version = "2.0.8"
+  version = "2.0.9"
 
   application_dashboard          = local.application_dashboards
   deploy_grafana_stack_dashboard = var.deploy_grafana_stack_dashboard
