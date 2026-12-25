@@ -10,7 +10,7 @@ Grafana `13.4.1` and fixes
 The chart repository and version are configurable through
 `grafana.chart_repository` and `grafana.chart_version`; to keep the previous
 chart during a staged migration, set `chart_version = "14.3.1"`. This wrapper
-pins the released `dasmeta/grafana/onpremise` v2.0.8 module.
+pins the released `dasmeta/grafana/onpremise` v2.0.9 module.
 
 With VictoriaMetrics enabled, the module (since v2.0.7) merges available replicated storage histories
 with query replication factor 2, rejects classified partial responses, and adds
@@ -112,9 +112,7 @@ retention, and historical samples remain unchanged; a switch can create a
 bounded overlap/gap and does not backfill missing samples.
 
 The wrapper forwards `metrics_collector` and the complete `victoria_metrics`
-object unchanged. Its checked-in local child source is only for sibling-module
-validation. The registry source is pinned to published
-`dasmeta/grafana/onpremise` version `2.0.3`.
+object to its pinned `dasmeta/grafana/onpremise` module.
 At this moment we support managing
 - Grafana stack
   - grafana
@@ -127,7 +125,6 @@ At this moment we support managing
 - Grafana Notification Policies with `notifications` submodule
 
 Environment-label based routing can be configured via existing `alerts.notifications.policies[*].matchers` rules, with a fallback `contact_point` for unmatched environments.
-This module pins `dasmeta/grafana/onpremise` to `2.0.3`.
 
 `application_dashboard` accepts block-specific, heterogeneous row shapes. A
 service row, an AWS SES row, and an SLA row can coexist without adding unused
@@ -353,7 +350,7 @@ module "this" {
 | <a name="module_loki_bucket"></a> [loki\_bucket](#module\_loki\_bucket) | dasmeta/s3/aws | 1.3.2 |
 | <a name="module_s3_eks_role"></a> [s3\_eks\_role](#module\_s3\_eks\_role) | dasmeta/iam/aws//modules/role | 1.3.0 |
 | <a name="module_tempo_bucket"></a> [tempo\_bucket](#module\_tempo\_bucket) | dasmeta/s3/aws | 1.3.2 |
-| <a name="module_this"></a> [this](#module\_this) | dasmeta/grafana/onpremise | 2.0.8 |
+| <a name="module_this"></a> [this](#module\_this) | dasmeta/grafana/onpremise | 2.0.9 |
 
 ## Resources
 
