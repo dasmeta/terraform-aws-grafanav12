@@ -698,3 +698,29 @@ variable "eks_monitoring" {
     error_message = "eks_monitoring.karpenter.dashboard: folder_uid points to an existing folder, so it can not be combined with create_folder = true."
   }
 }
+
+variable "kube_state_metrics" {
+  type = object({
+    enabled           = optional(bool, true)                   # Install the independent kube-state-metrics release.
+    namespace         = optional(string)                       # Namespace override; otherwise use the onpremise default.
+    create_namespace  = optional(bool, true)                   # Create the release namespace when required.
+    chart_version     = optional(string, "7.8.1")              # Helm chart version.
+    release_name      = optional(string, "kube-state-metrics") # Helm release name.
+    fullname_override = optional(string)                       # Override the workload and service names.
+    configs = optional(object({                                # Common chart settings; omitted fields use the pinned chart defaults.
+      replicas              = optional(number)                 # Full replicas; the chart defaults to one.
+      resources             = optional(any)                    # Per-replica Kubernetes resource requests and limits.
+      affinity              = optional(any)                    # Kubernetes affinity rules.
+      pod_disruption_budget = optional(any)                    # Chart disruption-budget configuration.
+    }), {})
+    extra_configs = optional(any, {}) # Additional chart values, deep-merged after configs.
+  })
+  default     = {}
+  nullable    = false
+  description = "Independent kube-state-metrics release settings. Unset chart settings inherit the pinned defaults."
+
+  validation {
+    condition     = var.kube_state_metrics.configs.replicas == null ? true : (var.kube_state_metrics.configs.replicas >= 1 && floor(var.kube_state_metrics.configs.replicas) == var.kube_state_metrics.configs.replicas)
+    error_message = "configs.replicas must be a positive whole number when provided."
+  }
+}
